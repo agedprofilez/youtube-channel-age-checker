@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>YouTube Channel Age Checker — Find When Any Channel Was Created</title>
+<meta name="description" content="Free tool: paste a YouTube channel link, @handle, or channel ID and see the real creation date, exact age, subscribers and video count.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23FF0000'/%3E%3Cpath d='M13 10l11 6-11 6z' fill='white'/%3E%3C/svg%3E">
+<style>
+  * { box-sizing: border-box; }
+  body {
+    margin: 0; padding: 24px 16px 48px;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    background: #f6f7f9; color: #1f2937; line-height: 1.5;
+  }
+  .wrap { max-width: 620px; margin: 0 auto; }
+  header { text-align: center; margin-bottom: 20px; }
+  header h1 { font-size: 26px; margin: 0 0 6px; color: #111827; }
+  header p { margin: 0; color: #6b7280; font-size: 15px; }
+  .card {
+    background: #fff; border: 1px solid #e5e7eb; border-radius: 12px;
+    padding: 20px; box-shadow: 0 1px 3px rgba(0,0,0,.06);
+  }
+  label { display: block; font-weight: 600; font-size: 14px; margin: 14px 0 6px; }
+  label:first-child { margin-top: 0; }
+  input[type="text"], input[type="password"] {
+    width: 100%; padding: 11px 12px; font-size: 15px;
+    border: 1px solid #d1d5db; border-radius: 8px; outline: none;
+  }
+  input:focus { border-color: #2563eb; box-shadow: 0 0 0 3px rgba(37,99,235,.15); }
+  .hint { font-size: 13px; color: #6b7280; margin: 6px 0 0; }
+  .hint a { color: #2563eb; }
+  .row { display: flex; align-items: center; gap: 8px; margin-top: 10px; font-size: 13px; color: #4b5563; }
+  .row button.linklike {
+    background: none; border: none; padding: 0; color: #2563eb; cursor: pointer;
+    font-size: 13px; text-decoration: underline;
+  }
+  button.primary {
+    width: 100%; margin-top: 18px; padding: 13px; font-size: 16px; font-weight: 700;
+    color: #fff; background: #ff0000; border: none; border-radius: 8px; cursor: pointer;
+  }
+  button.primary:hover { background: #d90000; }
+  button.primary:disabled { background: #fca5a5; cursor: wait; }
+  details { margin-top: 16px; font-size: 14px; }
+  details summary { cursor: pointer; font-weight: 600; color: #2563eb; }
+  details ol { margin: 10px 0 0; padding-left: 22px; }
+  details li { margin-bottom: 6px; }
+  details a { color: #2563eb; }
+  .error {
+    margin-top: 16px; padding: 12px 14px; background: #fef2f2;
+    border: 1px solid #fecaca; border-radius: 8px; color: #991b1b; font-size: 14px;
+  }
+  .result { margin-top: 16px; }
+  .channel { display: flex; align-items: center; gap: 14px; }
+  .channel img { width: 72px; height: 72px; border-radius: 50%; object-fit: cover; background: #e5e7eb; }
+  .channel h2 { margin: 0; font-size: 19px; }
+  .channel .handle { color: #6b7280; font-size: 13px; margin-top: 2px; }
+  .age { text-align: center; padding: 18px 0 6px; }
+  .age .big { font-size: 26px; font-weight: 800; color: #111827; }
+  .age .joined { color: #6b7280; font-size: 14px; margin-top: 4px; }
+  .stats {
+    display: flex; gap: 10px; margin-top: 16px;
+  }
+  .stat {
+    flex: 1; text-align: center; background: #f9fafb; border: 1px solid #e5e7eb;
+    border-radius: 8px; padding: 10px 6px; font-size: 14px; font-weight: 600;
+  }
+  .stat span { display: block; font-size: 12px; font-weight: 400; color: #6b7280; margin-top: 2px; }
+  .store {
+    margin-top: 20px; text-align: center; font-size: 14px; color: #4b5563;
+  }
+  .store a { color: #2563eb; font-weight: 600; }
+  footer { text-align: center; font-size: 12px; color: #9ca3af; margin-top: 28px; }
+  footer a { color: #9ca3af; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <h1>YouTube Channel Age Checker</h1>
+    <p>Paste a channel link, @handle, or channel ID — see the real creation date and exact age.</p>
+  </header>
+
+  <div class="card">
+    <label for="channelInput">Channel link, @handle, or channel ID</label>
+    <input type="text" id="channelInput" placeholder="e.g. https://www.youtube.com/@ChannelName" autocomplete="off" spellcheck="false">
+
+    <label for="apiKey">Your free YouTube API key</label>
+    <input type="password" id="apiKey" placeholder="Paste your YouTube Data API v3 key" autocomplete="off" spellcheck="false">
+    <p class="hint">Free from Google. Your key stays in this browser and is sent only to Google's YouTube API — never anywhere else.</p>
+
+    <div class="row">
+      <label style="margin:0; font-weight:400; display:flex; align-items:center; gap:6px;">
+        <input type="checkbox" id="rememberKey" checked> Remember key in this browser
+      </label>
+      <button type="button" class="linklike" id="forgetKey">Forget key</button>
+    </div>
+
+    <button type="button" class="primary" id="checkBtn">Check Age</button>
+
+    <details>
+      <summary>How to get a free API key (about 2 minutes)</summary>
+      <ol>
+        <li>Open <a href="https://console.cloud.google.com/apis/library/youtube.googleapis.com" target="_blank" rel="noopener">Google Cloud Console — YouTube Data API v3</a> and sign in with any Google account.</li>
+        <li>Create a project if asked, then click <strong>Enable</strong> for the YouTube Data API v3.</li>
+        <li>Go to <strong>Credentials → Create Credentials → API key</strong> and copy the key.</li>
+        <li>Paste it in the box above. Done — the key is free (10,000 API units a day, and one age check costs just 1 unit).</li>
+      </ol>
+    </details>
+
+    <div class="error" id="errorBox" hidden>
+      <span id="errorText"></span>
+    </div>
+
+    <div class="result" id="result" hidden>
+      <div class="channel">
+        <img id="avatar" src="" alt="Channel avatar">
+        <div>
+          <h2 id="channelName"></h2>
+          <div class="handle" id="channelHandle"></div>
+        </div>
+      </div>
+      <div class="age">
+        <div class="big" id="ageBig"></div>
+        <div class="joined">Joined <span id="joinedDate"></span> · <span id="daysOld"></span></div>
+      </div>
+      <div class="stats">
+        <div class="stat"><span id="subCount"></span><span>Subscribers</span></div>
+        <div class="stat"><span id="videoCount"></span><span>Videos</span></div>
+      </div>
+    </div>
+  </div>
+
+  <p class="store">Buying an aged channel? Verify the age first — then browse aged YouTube accounts on
+    <a href="https://agedprofilez.com/" target="_blank" rel="noopener">AgedProfilez</a>
+    (<a href="https://agedprofilez.com/product-category/aged-youtube-accounts/" target="_blank" rel="noopener">aged YouTube accounts</a>).
+  </p>
+
+  <footer>
+    Free tool · No sign-up · Your API key never leaves your browser ·
+    <a href="https://github.com/agedprofilez/yt-channel-age-checker" target="_blank" rel="noopener">Source on GitHub</a>
+  </footer>
+</div>
+
+<script src="app.js"></script>
+</body>
+</html>
