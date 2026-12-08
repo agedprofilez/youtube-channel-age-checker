@@ -6,7 +6,7 @@ Paste a channel link, `@handle`, or channel ID and get the real creation
 ("Joined") date, the exact age in years / months / days, plus subscriber and
 video counts.
 
-🔴 **Live demo:** https://agedprofilez.github.io/yt-channel-age-checker/
+🔴 **Live demo:** https://agedprofilez.github.io/youtube-channel-age-checker/
 
 ## Why this exists
 
@@ -26,7 +26,7 @@ straight from YouTube's own data, so it cannot be faked.
 
 ## How to use
 
-1. Open the [live demo](https://agedprofilez.github.io/yt-channel-age-checker/).
+1. Open the [live demo](https://agedprofilez.github.io/youtube-channel-age-checker/).
 2. Paste a channel link (e.g. `https://www.youtube.com/@ChannelName`), a
    `@handle`, or a channel ID (starts with `UC…`).
 3. Paste your free YouTube API key (see below) and click **Check Age**.
